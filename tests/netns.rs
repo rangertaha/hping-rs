@@ -522,6 +522,9 @@ fn tcp_options_and_display() {
         "-i",
         "u500000",
         "--tcp-timestamp",
+        // Linux offsets timestamps per connection, so the HZ guess needs
+        // both probes on the same source port.
+        "-k",
         "--tcp-mss",
         "1200",
         "-w",
