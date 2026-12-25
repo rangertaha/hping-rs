@@ -48,11 +48,12 @@ sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 
 1. Bump `version` in Cargo.toml and run `cargo build` to update Cargo.lock.
 2. Move the `Unreleased` entries in CHANGELOG.md to a new version section.
-3. Commit, then tag and push the tag:
+3. Commit, then tag, push the tag and start the release:
 
 ```bash
 git tag -a v0.2.0 -m "Release v0.2.0"
 git push origin v0.2.0
+gh workflow run release.yml --ref v0.2.0
 ```
 
 The release workflow checks that the tag matches Cargo.toml, runs the tests
