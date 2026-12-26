@@ -1,6 +1,6 @@
 # hping-rs
 
-[![Build](https://github.com/rangertaha/hping-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/hping-rs/actions/workflows/release.yml) [![crates.io](https://img.shields.io/crates/v/hping-rs.svg)](https://crates.io/crates/hping-rs) [![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](docs/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org) [![Dependencies](https://deps.rs/repo/github/rangertaha/hping-rs/status.svg)](https://deps.rs/repo/github/rangertaha/hping-rs) [![Downloads](https://img.shields.io/crates/d/hping-rs.svg)](https://crates.io/crates/hping-rs) [![Stars](https://img.shields.io/github/stars/rangertaha/hping-rs)](https://github.com/rangertaha/hping-rs/stargazers)
+[![Build](https://github.com/rangertaha/hping-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/hping-rs/actions/workflows/release.yml) [![Release](https://img.shields.io/github/v/release/rangertaha/hping-rs)](https://github.com/rangertaha/hping-rs/releases/latest) [![crates.io](https://img.shields.io/crates/v/hping-rs.svg)](https://crates.io/crates/hping-rs) [![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](docs/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org) [![Dependencies](https://deps.rs/repo/github/rangertaha/hping-rs/status.svg)](https://deps.rs/repo/github/rangertaha/hping-rs) [![Downloads](https://img.shields.io/crates/d/hping-rs.svg)](https://crates.io/crates/hping-rs) [![Stars](https://img.shields.io/github/stars/rangertaha/hping-rs)](https://github.com/rangertaha/hping-rs/stargazers)
 
 A Rust rewrite of hping3 for Linux. Crafts TCP, UDP, ICMP and raw IP packets and shows the replies, for testing your own firewalls, path MTU and network paths.
 
@@ -36,8 +36,6 @@ With cargo:
 cargo install hping-rs --locked
 sudo setcap cap_net_raw+ep ~/.cargo/bin/hping-rs
 ```
-
-There is no GitHub release yet. Until there is one, build the packages below with `make deb rpm` (needs cargo-deb and cargo-generate-rpm).
 
 From the [Releases](https://github.com/rangertaha/hping-rs/releases) page, install the .deb or .rpm for x86_64 or aarch64. Both hold a static binary, so they install on any distribution release, and both run `setcap cap_net_raw+ep /usr/bin/hping-rs` after install if `setcap` is available.
 
