@@ -641,10 +641,10 @@ impl<'a, L: Link> Pinger<'a, L> {
                         f64::from(ts.wrapping_sub(ts0)),
                         now.duration_since(t0).as_secs_f64(),
                     );
-                    if hz > 0 {
+                    if let Some(secs) = u64::from(ts).checked_div(hz) {
                         s.push_str(&format!(
                             "  HZ seems hz={hz}\n  System uptime seems: {}\n",
-                            output::uptime(u64::from(ts) / hz)
+                            output::uptime(secs)
                         ));
                     }
                 }
