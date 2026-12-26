@@ -48,5 +48,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Listen mode and file transfer (`-9`, `-B`, `-u`), `-z`/`-Z`, `--lsrr` and
   `--ssrr`
 
-[Unreleased]: https://github.com/rangertaha/hping-rs/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/rangertaha/hping-rs/releases/tag/v0.1.0
+[Unreleased]: https://github.com/rangertaha/hping-rs/commits/main
+[0.1.0]: https://crates.io/crates/hping-rs/0.1.0

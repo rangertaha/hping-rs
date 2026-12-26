@@ -1,6 +1,6 @@
 # hping-rs
 
-[![Build](https://github.com/rangertaha/hping-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/hping-rs/actions/workflows/release.yml) [![Coverage](https://img.shields.io/endpoint?url=https://rangertaha.github.io/hping-rs/coverage.json)](https://rangertaha.github.io/hping-rs/) [![Release](https://img.shields.io/github/v/release/rangertaha/hping-rs)](https://github.com/rangertaha/hping-rs/releases/latest) [![crates.io](https://img.shields.io/crates/v/hping-rs.svg)](https://crates.io/crates/hping-rs) [![Docs](https://img.shields.io/badge/docs-site-blue.svg)](https://rangertaha.github.io/hping-rs/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org) [![Dependencies](https://deps.rs/repo/github/rangertaha/hping-rs/status.svg)](https://deps.rs/repo/github/rangertaha/hping-rs) [![Downloads](https://img.shields.io/github/downloads/rangertaha/hping-rs/total)](https://github.com/rangertaha/hping-rs/releases) [![Stars](https://img.shields.io/github/stars/rangertaha/hping-rs)](https://github.com/rangertaha/hping-rs/stargazers)
+[![Build](https://github.com/rangertaha/hping-rs/actions/workflows/release.yml/badge.svg)](https://github.com/rangertaha/hping-rs/actions/workflows/release.yml) [![crates.io](https://img.shields.io/crates/v/hping-rs.svg)](https://crates.io/crates/hping-rs) [![Docs](https://img.shields.io/badge/docs-guide-blue.svg)](docs/) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org) [![Dependencies](https://deps.rs/repo/github/rangertaha/hping-rs/status.svg)](https://deps.rs/repo/github/rangertaha/hping-rs) [![Downloads](https://img.shields.io/crates/d/hping-rs.svg)](https://crates.io/crates/hping-rs) [![Stars](https://img.shields.io/github/stars/rangertaha/hping-rs)](https://github.com/rangertaha/hping-rs/stargazers)
 
 A Rust rewrite of hping3 for Linux. Crafts TCP, UDP, ICMP and raw IP packets and shows the replies, for testing your own firewalls, path MTU and network paths.
 
@@ -30,6 +30,15 @@ It drops every capability as soon as the sockets are open.
 
 ## Installation
 
+With cargo:
+
+```bash
+cargo install hping-rs --locked
+sudo setcap cap_net_raw+ep ~/.cargo/bin/hping-rs
+```
+
+There is no GitHub release yet. Until there is one, build the packages below with `make deb rpm` (needs cargo-deb and cargo-generate-rpm).
+
 From the [Releases](https://github.com/rangertaha/hping-rs/releases) page, install the .deb or .rpm for x86_64 or aarch64. Both hold a static binary, so they install on any distribution release, and both run `setcap cap_net_raw+ep /usr/bin/hping-rs` after install if `setcap` is available.
 
 ```bash
@@ -38,13 +47,6 @@ sudo dnf install ./hping-rs-0.1.0-1.x86_64.rpm     # or .aarch64.rpm
 ```
 
 The packages install the man page and bash, zsh and fish completions. There's also a static musl tarball for each architecture with the same files.
-
-With cargo:
-
-```bash
-cargo install hping-rs --locked
-sudo setcap cap_net_raw+ep ~/.cargo/bin/hping-rs
-```
 
 From source:
 
@@ -289,7 +291,7 @@ hping-rs: -a 198.51.100.7 isn't an address of this machine. hping-rs only sends 
 
 hping-rs takes hping3's options with the same letters and long names and prints the same lines, so scripts that read hping3's output work with it.
 
-`scripts/compare.sh` (or `make compare`) runs hping3 3.0.0-alpha-2 and hping-rs with the same arguments on the test network, inside a throwaway network namespace where hping3 runs as root without sudo, and compares stdout, stderr and exit codes. Round trip times, IP ids, random source ports, timestamps, TCP sequence numbers and the hex dumps that hold them are masked. hping3's name lookup progress ("get hostname..." and backspaces) and its memlockall warnings are dropped. Last run: 59 of 70 cases the same (84%), 11 known differences (listed below) and none unexpected. The full list of cases is in the [docs](https://rangertaha.github.io/hping-rs/comparison.html).
+`scripts/compare.sh` (or `make compare`) runs hping3 3.0.0-alpha-2 and hping-rs with the same arguments on the test network, inside a throwaway network namespace where hping3 runs as root without sudo, and compares stdout, stderr and exit codes. Round trip times, IP ids, random source ports, timestamps, TCP sequence numbers and the hex dumps that hold them are masked. hping3's name lookup progress ("get hostname..." and backspaces) and its memlockall warnings are dropped. Last run: 59 of 70 cases the same (84%), 11 known differences (listed below) and none unexpected. The full list of cases is in the [docs](docs/comparison.md).
 
 Left out on purpose, since they're for attacking networks rather than testing your own:
 
@@ -316,7 +318,7 @@ Differences:
 ## Documentation
 
 * `hping-rs --help` and `man hping-rs` list every option.
-* The [docs site](https://rangertaha.github.io/hping-rs/) has the install notes, usage, firewall examples, the comparison with hping3 and how the tests work.
+* The [docs](docs/) have the install notes, usage, firewall examples, the comparison with hping3 and how the tests work.
 
 ## Contributing
 
