@@ -52,7 +52,10 @@ node() {
     while [ "$(readlink /proc/$pid/ns/net 2>/dev/null)" = "$self_ns" ]; do sleep 0.01; done
     eval "pid_$1=$pid"
     at "$1" "ip link set lo up
-        echo 0 > /proc/sys/net/ipv4/icmp_ratelimit"
+        echo 0 > /proc/sys/net/ipv4/icmp_ratelimit
+        # Timestamps without the random offset, which newer kernels pick per
+        # connection, so the clock rate and uptime can be worked out.
+        echo 2 > /proc/sys/net/ipv4/tcp_timestamps"
 }
 
 # at NAME SCRIPT: runs SCRIPT in the namespace of NAME.
